@@ -237,7 +237,9 @@ export function initializeBeaconStateFromEth1(
     | typeof ssz.capella.ExecutionPayloadHeader
     | typeof ssz.deneb.ExecutionPayloadHeader
     | typeof ssz.electra.ExecutionPayloadHeader
+    | typeof ssz.fulu.ExecutionPayloadHeader
     | typeof ssz.gloas.ExecutionPayloadHeader
+    | typeof ssz.heze.ExecutionPayloadHeader
   >
 ): CachedBeaconStateAllForks {
   const stateView = getGenesisBeaconState(
@@ -337,6 +339,15 @@ export function initializeBeaconStateFromEth1(
     stateGloas.latestExecutionPayloadHeader =
       (executionPayloadHeader as CompositeViewDU<typeof ssz.gloas.ExecutionPayloadHeader>) ??
       ssz.gloas.ExecutionPayloadHeader.defaultViewDU();
+  }
+
+  if (fork >= ForkSeq.heze) {
+    const stateHeze = state as CompositeViewDU<typeof ssz.heze.BeaconState>;
+    stateHeze.fork.previousVersion = config.HEZE_FORK_VERSION;
+    stateHeze.fork.currentVersion = config.HEZE_FORK_VERSION;
+    stateHeze.latestExecutionPayloadHeader =
+      (executionPayloadHeader as CompositeViewDU<typeof ssz.heze.ExecutionPayloadHeader>) ??
+      ssz.heze.ExecutionPayloadHeader.defaultViewDU();
   }
 
   state.commit();
