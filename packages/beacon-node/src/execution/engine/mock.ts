@@ -43,6 +43,7 @@ export type ExecutionEngineMockOpts = {
   electraForkTimestamp?: number;
   fuluForkTimestamp?: number;
   gloasForkTimestamp?: number;
+  hezeForkTimestamp?: number;
 };
 
 type ExecutionBlock = {
@@ -464,6 +465,7 @@ export class ExecutionEngineMockBackend implements JsonRpcBackend {
   }
 
   private timestampToFork(timestamp: number): ForkPostBellatrix {
+    if (timestamp >= (this.opts.hezeForkTimestamp ?? Infinity)) return ForkName.heze;
     if (timestamp >= (this.opts.gloasForkTimestamp ?? Infinity)) return ForkName.gloas;
     if (timestamp >= (this.opts.fuluForkTimestamp ?? Infinity)) return ForkName.fulu;
     if (timestamp >= (this.opts.electraForkTimestamp ?? Infinity)) return ForkName.electra;

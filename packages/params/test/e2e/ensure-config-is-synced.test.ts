@@ -55,8 +55,8 @@ async function downloadRemoteConfig(preset: "mainnet" | "minimal", commit: strin
   const downloadedParams: Record<string, unknown>[] = [];
 
   for (const forkName of Object.values(ForkName)) {
-    // TODO GLOAS: Remove this when gloas spec is available
-    if (forkName === ForkName.gloas) {
+    // TODO GLOAS/HEZE: Remove this when spec files are available
+    if (forkName === ForkName.gloas || forkName === ForkName.heze) {
       continue;
     }
     const response = await axios({

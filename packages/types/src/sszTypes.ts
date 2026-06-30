@@ -33,6 +33,16 @@ const typesByFork = {
     ...fuluSsz,
     ...gloasSsz,
   },
+  [ForkName.heze]: {
+    ...phase0Ssz,
+    ...altairSsz,
+    ...bellatrixSsz,
+    ...capellaSsz,
+    ...denebSsz,
+    ...electraSsz,
+    ...fuluSsz,
+    ...gloasSsz,
+  },
 };
 
 // Export these types to ensure that each fork is a superset of the previous one (with overridden types obviously)
@@ -46,6 +56,7 @@ export const deneb = typesByFork[ForkName.deneb];
 export const electra = typesByFork[ForkName.electra];
 export const fulu = typesByFork[ForkName.fulu];
 export const gloas = typesByFork[ForkName.gloas];
+export const heze = typesByFork[ForkName.heze];
 
 /**
  * A type of union of forks must accept as any parameter the UNION of all fork types.

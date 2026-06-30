@@ -12,6 +12,7 @@ export type {
   CachedBeaconStateElectra,
   CachedBeaconStateFulu,
   CachedBeaconStateGloas,
+  CachedBeaconStateHeze,
 } from "./cache/stateCache.js";
 
 export type {
@@ -25,4 +26,5 @@ export type {
   BeaconStateElectra,
   BeaconStateFulu,
   BeaconStateGloas,
+  BeaconStateHeze,
 } from "./cache/types.js";
